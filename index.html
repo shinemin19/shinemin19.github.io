@@ -29,6 +29,7 @@
     <div class="container nav__inner">
       <a href="#top" class="nav__logo" aria-label="Home">SMK<span>.</span></a>
       <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
@@ -85,37 +86,110 @@
       </div>
     </section>
 
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__num">01</span>
+          <h2>About</h2>
+        </div>
+        <div class="about">
+          <div class="about__text reveal">
+            <p>I'm a final-year Computer Science student at <strong>King Mongkut's University of Technology Thonburi</strong> in Bangkok. I like taking a project all the way: from the model and the API to the screen a real person uses.</p>
+            <p>This year that meant shipping <strong>MyCents</strong>, a Flutter app that reads Thai receipts with a fine-tuned language model. It also meant porting and extending a <strong>speech-enhancement research model</strong> in PyTorch during a research internship in Taiwan, and building AI agents for a fintech hackathon.</p>
+            <p>Alongside my own work I mentor other students in web development, Java and object-oriented programming.</p>
+          </div>
+          <ul class="about__list reveal">
+            <li><span class="about__icon" aria-hidden="true">📱</span><div><b>Full-stack &amp; mobile</b>Flutter, SwiftUI and React front ends on FastAPI and Node.js back ends, with PostgreSQL.</div></li>
+            <li><span class="about__icon" aria-hidden="true">🧠</span><div><b>Applied AI</b>Fine-tuning small LLMs, RAG with LangGraph, OCR pipelines, and PyTorch research code.</div></li>
+            <li><span class="about__icon" aria-hidden="true">🧑‍🏫</span><div><b>Teaching</b>Lead mentor for 50+ students learning React and Node.js at KMUTT.</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__num">01</span>
+          <span class="section__num">02</span>
           <h2>Projects</h2>
         </div>
 
-        <div class="projects">
-          <article class="card card--feature reveal">
-            <div class="card__meta"><span>CS Capstone Project</span><span>2026</span></div>
-            <h3>MyCents</h3>
-            <p class="card__sub">AI expense tracker for Thai receipts</p>
-            <p>Co-built a cross-platform Flutter app (Android/iOS) that turns a photo of a Thai receipt into a categorized expense list, using OCR and a fine-tuned AI model served through a FastAPI backend.</p>
-            <ul class="tags"><li>Flutter</li><li>Dart</li><li>OCR</li><li>Fine-tuned model</li><li>FastAPI</li></ul>
+        <div class="featured">
+          <article class="feature reveal">
+            <div class="feature__body">
+              <div class="card__meta"><span>CS Capstone Project · Team of 3</span><span>2026 · Deployed</span></div>
+              <h3>MyCents</h3>
+              <p class="card__sub">AI expense tracker for Thai receipts</p>
+              <p>Snap a Thai receipt and get a categorized expense list. Surya OCR reads the text, a fine-tuned Qwen 3.5 2B model turns it into structured data, and a six-stage pipeline sorts every item. Friends can split individual items of a shared bill.</p>
+              <div class="metrics">
+                <div class="metric"><b>90%</b><span>item category accuracy</span></div>
+                <div class="metric"><b>99.8%</b><span>multi-photo stitching</span></div>
+                <div class="metric"><b>590+</b><span>automated tests</span></div>
+              </div>
+              <ul class="tags"><li>Flutter</li><li>FastAPI</li><li>PostgreSQL</li><li>Surya OCR</li><li>Qwen QLoRA</li></ul>
+              <a class="more-link stretched" href="projects/mycents.html">Read case study</a>
+            </div>
+            <div class="feature__visual">
+              <ol class="flow" aria-label="MyCents pipeline">
+                <li>Snap receipt <small>up to 5 photos</small></li>
+                <li>Surya OCR <small>Thai + English</small></li>
+                <li>Fine-tuned Qwen <small>text → JSON</small></li>
+                <li>6-stage categorizer <small>learns from edits</small></li>
+                <li>Analytics &amp; splitting <small>per item</small></li>
+              </ol>
+            </div>
           </article>
 
-          <article class="card card--feature reveal">
+          <article class="feature reveal">
+            <div class="feature__body">
+              <div class="card__meta"><span>Research Internship · Yuan Ze University</span><span>Summer 2026</span></div>
+              <h3>Speaker-Aware Speech Enhancement</h3>
+              <p class="card__sub">Reproducing &amp; extending an Interspeech paper</p>
+              <p>I ported a speaker-aware denoising model from MATLAB and Keras to pure PyTorch, then tested it on 20 speakers the model had never heard. I found that the paper injected speaker information at the wrong depth. Moving it earlier, and later into a U-Net, made speaker information help in both designs.</p>
+              <div class="metrics">
+                <div class="metric"><b>+0.59</b><span>PESQ over noisy input</span></div>
+                <div class="metric"><b>8,115</b><span>test utterances</span></div>
+                <div class="metric"><b>2</b><span>architectures tested</span></div>
+              </div>
+              <ul class="tags"><li>PyTorch</li><li>Speech</li><li>U-Net</li><li>Research</li></ul>
+              <a class="more-link stretched" href="projects/speech-enhancement.html">Read case study</a>
+            </div>
+            <div class="feature__visual">
+              <img src="assets/research-per-speaker.jpg" alt="Bar charts of PESQ and STOI scores for 20 unseen speakers, comparing four denoising systems against the noisy input" loading="lazy" width="2000" height="1119">
+            </div>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature__body">
+              <div class="card__meta"><span>Artificial Intelligence Course</span><span>Frontend Developer</span></div>
+              <h3>PocketLM</h3>
+              <p class="card__sub">Your own AI knowledge base, one right-click away</p>
+              <p>A Chrome extension that saves selected text, web pages and PDFs into personal knowledge bases. You can then chat with an agent that searches them. I built the extension; the backend runs a LangGraph agent over PGVector with reranking and long-term memory.</p>
+              <ul class="tags"><li>React</li><li>TypeScript</li><li>WXT</li><li>LangGraph</li><li>PGVector</li></ul>
+              <a class="more-link stretched" href="projects/pocketlm.html">Read case study</a>
+            </div>
+            <div class="feature__visual">
+              <ol class="flow" aria-label="PocketLM flow">
+                <li>Right-click “Capture” <small>text · URL · PDF</small></li>
+                <li>Extract &amp; chunk <small>crawl4ai</small></li>
+                <li>Embed &amp; store <small>Gemini → PGVector</small></li>
+                <li>Agent retrieves <small>top 50 → rerank 10</small></li>
+                <li>Answer + remember <small>Mem0</small></li>
+              </ol>
+            </div>
+          </article>
+        </div>
+
+        <p class="subhead reveal">More projects</p>
+        <div class="projects">
+          <article class="card reveal">
             <div class="card__meta"><span>WeBank FinTechathon 2026</span><span>Oct 2026</span></div>
             <h3>Sigil</h3>
             <p class="card__sub">AI allowance agent</p>
-            <p>Built an AI agent that checks spending requests against a guardian-set monthly budget, then approves, adjusts or declines them — with a second agent auditing every decision. Developed the iOS app in Swift/SwiftUI with QR scanning and Solana transaction code.</p>
-            <ul class="tags"><li>AI Agents</li><li>Swift</li><li>SwiftUI</li><li>Solana</li><li>QR</li></ul>
-          </article>
-
-          <article class="card reveal">
-            <div class="card__meta"><span>Artificial Intelligence Course</span><span>Frontend Developer</span></div>
-            <h3>PocketLM</h3>
-            <p class="card__sub">Custom knowledge-base RAG with browser extension</p>
-            <p>Built a React + TypeScript browser extension that saves web pages and PDFs into a searchable AI knowledge base (RAG), backed by FastAPI and LangChain.</p>
-            <ul class="tags"><li>React</li><li>TypeScript</li><li>RAG</li><li>LangChain</li><li>FastAPI</li></ul>
+            <p>An AI agent checks spending requests against a monthly budget set by a guardian. It approves, adjusts or declines each one, and a second agent audits every decision. I built the iOS app in Swift/SwiftUI with QR scanning and Solana transaction code.</p>
+            <ul class="tags"><li>AI Agents</li><li>Swift</li><li>SwiftUI</li><li>Solana</li></ul>
           </article>
 
           <article class="card reveal">
@@ -149,7 +223,7 @@
     <section class="section" id="experience">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__num">02</span>
+          <span class="section__num">03</span>
           <h2>Experience</h2>
         </div>
 
@@ -163,6 +237,7 @@
                 <li>Reproduced a published research paper's speech-denoising AI model in <strong>PyTorch</strong>, testing it on a public dataset of 84 speakers.</li>
                 <li>Extended it with a second model design and showed that adding <strong>speaker information improved results in both</strong>.</li>
               </ul>
+              <a class="more-link" href="projects/speech-enhancement.html">Read the research write-up</a>
             </div>
           </li>
 
@@ -196,7 +271,7 @@
     <section class="section" id="education">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__num">03</span>
+          <span class="section__num">04</span>
           <h2>Education</h2>
         </div>
 
@@ -230,7 +305,7 @@
     <section class="section" id="skills">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__num">04</span>
+          <span class="section__num">05</span>
           <h2>Skills</h2>
         </div>
 
@@ -259,7 +334,7 @@
     <section class="section contact" id="contact">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__num">05</span>
+          <span class="section__num">06</span>
           <h2>Contact</h2>
         </div>
         <div class="contact__box reveal">

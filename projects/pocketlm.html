@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketLM — Shine Min Khant</title>
+  <meta name="description" content="PocketLM case study: a Chrome extension that captures text, web pages and PDFs into personal knowledge bases and lets you chat with a retrieval agent.">
+  <meta property="og:title" content="PocketLM — AI knowledge base browser extension">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f3a68'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'>SK</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="nav__logo" aria-label="Home">SMK<span>.</span></a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <header class="cs-hero">
+        <a class="crumb" href="../index.html#projects">← All projects</a>
+        <p class="eyebrow"><span class="dot"></span> Artificial Intelligence Course · Team project</p>
+        <h1>PocketLM</h1>
+        <p class="hero__lead">Save anything you read on the web into your own knowledge base with a right-click, then <em>chat with it</em>. The answers come from what you saved, not the whole internet.</p>
+
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Frontend developer (browser extension)</dd></div>
+          <div><dt>Course</dt><dd>Artificial Intelligence, KMUTT</dd></div>
+          <div><dt>Stack</dt><dd>React · TypeScript · WXT · FastAPI · LangGraph</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/Pocket-LM/chrome-extension" target="_blank" rel="noopener">Extension</a> · <a href="https://github.com/Pocket-LM/server" target="_blank" rel="noopener">Server</a></dd></div>
+        </dl>
+      </header>
+    </div>
+
+    <div class="container">
+      <div class="cs-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="label">On this page</p>
+          <a href="#idea">The idea</a>
+          <a href="#extension">The extension</a>
+          <a href="#capture">Capturing knowledge</a>
+          <a href="#chat">Chatting with it</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#learned">Lessons</a>
+        </nav>
+
+        <article class="prose">
+          <section id="idea">
+            <h2>The idea</h2>
+            <p>When you research something, the useful parts end up scattered across tabs, bookmarks and downloaded PDFs. General chatbots don't know what you've read.</p>
+            <p>PocketLM keeps that material in <strong>personal knowledge bases</strong> and gives you an AI agent that answers from them. This is <strong>retrieval-augmented generation (RAG)</strong>: before answering, the agent looks up the relevant passages you saved.</p>
+          </section>
+
+          <section id="extension">
+            <h2>The extension (my part)</h2>
+            <p>I built the Chrome extension with <strong>React, TypeScript and WXT</strong>, styled with Tailwind and shadcn/ui components.</p>
+            <ul>
+              <li><strong>Right-click capture:</strong> select text on any page and choose “Capture in PocketLM”. The selection is handed to the popup, ready to save.</li>
+              <li><strong>Keyboard shortcut:</strong> <code>Ctrl/⌘ + Shift + U</code> opens PocketLM on the current page so you can save its URL.</li>
+              <li><strong>Page context &amp; PDF detection:</strong> when the popup opens, the background worker reads the current selection, URL and title. It also detects PDFs (direct links, Chrome's PDF viewer, Google Drive and more) and tells local files from online ones.</li>
+              <li><strong>Knowledge-base management:</strong> the <em>Capture</em> view lets you create, pick and delete knowledge bases from a dropdown, with <code>/select</code> and <code>/url</code> commands for quick capture. The <em>Chat</em> view talks to the agent.</li>
+              <li><strong>One API service layer:</strong> every call to the backend goes through a single typed module, so the UI components never deal with raw HTTP.</li>
+            </ul>
+          </section>
+
+          <section id="capture">
+            <h2>Capturing knowledge</h2>
+            <ol class="steps">
+              <li><b>Send</b>The extension posts the selection, URL or PDF to <code>POST /capture</code> along with the chosen knowledge base.</li>
+              <li><b>Extract</b>The server pulls clean text from web pages with crawl4ai, or from the uploaded PDF.</li>
+              <li><b>Chunk</b>The text is split into small overlapping chunks so each one can be retrieved on its own.</li>
+              <li><b>Embed &amp; store</b>Each chunk is turned into a vector with a Gemini embedding model and saved in PostgreSQL with <strong>PGVector</strong>, one collection per knowledge base.</li>
+            </ol>
+          </section>
+
+          <section id="chat">
+            <h2>Chatting with it</h2>
+            <p>The chat agent is a <strong>LangGraph</strong> state graph with checkpointed conversation threads:</p>
+            <ol class="steps">
+              <li><b>Manage context</b>Keeps the conversation within the model's context window on long, multi-turn chats.</li>
+              <li><b>Respond or retrieve</b>The LLM decides whether it can answer directly or needs to call a tool.</li>
+              <li><b>Retrieve</b>Two tools: <code>retrieve_docs</code> pulls the 50 most similar chunks from PGVector and <strong>reranks them with Cohere</strong> down to the best 10, and <code>retrieve_memory</code> searches long-term memory about the user (Mem0).</li>
+              <li><b>Generate</b>The answer is written using the retrieved context.</li>
+              <li><b>Remember</b>Useful facts from the conversation are saved to long-term memory for future chats.</li>
+            </ol>
+            <div class="callout"><p><strong>Why rerank?</strong> Vector similarity is fast but rough. Fetching 50 candidates and letting a reranker choose the top 10 gives the model better context than taking the top 10 directly.</p></div>
+          </section>
+
+          <section id="architecture">
+            <h2>Architecture</h2>
+            <figure class="figure">
+              <img src="../assets/pocketlm-architecture.jpg" alt="PocketLM architecture: capture and chat interfaces in the extension talk over REST to a FastAPI server with embedding, vector database, a LangGraph agent with memory and tools, and document extraction" loading="lazy" width="1800" height="828">
+              <figcaption>Capture and chat interfaces in the extension talk over REST to a FastAPI server. The server runs embedding, the vector database, a LangGraph agent with memory and tools, and document extraction.</figcaption>
+            </figure>
+          </section>
+
+          <section id="learned">
+            <h2>Lessons</h2>
+            <ul>
+              <li><strong>An extension is several programs.</strong> The background worker, content script and popup each run in their own context and pass messages, as with the captured selection handed from the context menu to the popup. That shapes where state lives.</li>
+              <li><strong>Work to a shared API contract.</strong> The server's endpoints are documented in one API reference, which the extension's service layer follows.</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+
+    <nav class="cs-next" aria-label="More case studies">
+      <div class="container cs-next__inner">
+        <a href="speech-enhancement.html"><span>← Previous case study</span><b>Speaker-Aware Speech Enhancement</b></a>
+        <a class="is-right" href="../index.html#projects"><span>Back →</span><b>All projects</b></a>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> Shine Min Khant</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>

@@ -43,7 +43,8 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach(function (el) { revealObs.observe(el); });
 
-    var navLinks = links.querySelectorAll('a');
+    // Highlights the top nav on the home page and the table of contents on case studies
+    var navLinks = document.querySelectorAll('#navLinks a, .toc a');
     var sectionObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
